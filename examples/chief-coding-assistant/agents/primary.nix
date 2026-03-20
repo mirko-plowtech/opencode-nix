@@ -5,7 +5,7 @@
   opencode.agent = {
     # chief — the primary orchestrating agent
     chief = {
-      mode = "primary";
+      model = config.chief.models.big;
       prompt = builtins.readFile ./prompts/SYSTEM_PROMPT.md;
       permission = {
         question = "allow";
@@ -15,7 +15,7 @@
 
     # bird — the drinking-bird loop agent (primary, with compaction monitoring)
     bird = {
-      mode = "primary";
+      model = config.chief.models.small;
       # NOTE: agent.options is an escape hatch for plugin-specific options
       # (here: opencode-dcp compaction monitoring settings)
       options = {
@@ -34,6 +34,7 @@
 
     # plan — planning agent (read-only, no edits)
     plan = {
+      model = config.chief.models.big;
       permission = {
         edit = "deny";
         apply_patch = "deny";
@@ -52,22 +53,22 @@
       model = config.chief.models.general;
     };
 
+    # FIXME: Create data-processor.md and use a proper path and model!
     # data-processor — specialized data processing agent (uses vision model)
-    data-processor = {
-      model = "ollama/llava-v1.6-34b";
-      # FIXME: Create data-processor.md and use a proper path!
-      # prompt = "{file:./prompts/data-processor.md}";
-      permission = {
-        "*" = "deny";
-        # NOTE: skill sub-permissions (skill.data-import-tool) not yet modeled
-        read = "allow";
-        bash = "allow";
-        glob = "allow";
-        prune = "deny";
-        distill = "deny";
-        # external_directory nested rules not yet modeled
-      };
-    };
+    # data-processor = {
+    #   model = "ollama/llava-v1.6-34b";
+    #   prompt = "{file:./prompts/data-processor.md}";
+    #   permission = {
+    #     "*" = "deny";
+    #     # NOTE: skill sub-permissions (skill.data-import-tool) not yet modeled
+    #     read = "allow";
+    #     bash = "allow";
+    #     glob = "allow";
+    #     prune = "deny";
+    #     distill = "deny";
+    #     # external_directory nested rules not yet modeled
+    #   };
+    # };
 
     # Disable legacy/unused agents
     beads-task-agent = {

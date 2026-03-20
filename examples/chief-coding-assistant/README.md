@@ -20,15 +20,15 @@ Models are now configured at build time via the `chief.models.*` options, with s
 
 | Option | Default | Used For |
 |--------|---------|----------|
-| `chief.models.big` | `anthropic/claude-opus-4.6` | Primary/architect model for complex reasoning |
+| `chief.models.big` | `amazon-bedrock/global.anthropic.claude-opus-4-6-v1` | Primary/architect model for complex reasoning |
 | `chief.models.small` | `github-copilot/claude-sonnet-4.5` | Lightweight tasks |
 | `chief.models.explore` | `github-copilot/claude-sonnet-4.5` | Fast exploration scouts |
-| `chief.models.exploreBig` | `anthropic/claude-opus-4.6` | Deep codebase analysis |
-| `chief.models.general` | `anthropic/claude-opus-4.6` | General-purpose agent |
-| `chief.models.implementerBig` | `anthropic/claude-opus-4.6` | Large implementers (Nix, CUDA, TLA+) |
+| `chief.models.exploreBig` | `amazon-bedrock/global.anthropic.claude-opus-4-6-v1` | Deep codebase analysis |
+| `chief.models.general` | `amazon-bedrock/global.anthropic.claude-opus-4-6-v1` | General-purpose agent |
+| `chief.models.implementerBig` | `amazon-bedrock/global.anthropic.claude-opus-4-6-v1` | Large implementers (Nix, CUDA, TLA+) |
 | `chief.models.implementerSmall` | `github-copilot/claude-sonnet-4.5` | Fast implementers (Rust, Haskell, Python) |
-| `chief.models.review1/2/3` | `anthropic/claude-opus-4.6` | Three parallel code reviewers |
-| `chief.models.web` | `anthropic/claude-opus-4.6` | Web search agent |
+| `chief.models.review1/2/3` | `amazon-bedrock/global.anthropic.claude-opus-4-6-v1` | Three parallel code reviewers |
+| `chief.models.web` | `amazon-bedrock/global.anthropic.claude-opus-4-6-v1` | Web search agent |
 
 ### Override at Build Time
 
