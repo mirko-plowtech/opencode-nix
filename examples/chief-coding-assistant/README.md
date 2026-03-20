@@ -12,19 +12,49 @@ Features:
 - **Subagent roster**: Language experts (Rust, Haskell, Python, Nix, CUDA, ReScript), code reviewers, codebase explorers
 - **Tilth MCP** for fast code navigation (automatically provided via Nix flake)
 
-## Required Environment Variables
+## Model Configuration
 
-| Variable | Purpose |
-|----------|---------|
-| `OPENCODE_MODEL_BIG` | Primary/architect model (e.g. `anthropic/claude-sonnet-4-5`) |
-| `OPENCODE_MODEL_SMALL` | Lightweight tasks (e.g. `anthropic/claude-haiku-4-5`) |
-| `OPENCODE_MODEL_EXPLORE` | Exploration scouts (e.g. `anthropic/claude-haiku-4-5`) |
-| `OPENCODE_MODEL_EXPLORE_BIG` | Deep analysis (e.g. `anthropic/claude-sonnet-4-5`) |
-| `OPENCODE_MODEL_GENERAL` | General-purpose agent |
-| `OPENCODE_MODEL_IMPLEMENTER_BIG` | Large implementers (Nix, CUDA, TLA+) |
-| `OPENCODE_MODEL_IMPLEMENTER_SMALL` | Fast implementers (Rust, Haskell, Python) |
-| `OPENCODE_MODEL_REVIEW1/2/3` | Three parallel code reviewer instances |
-| `OPENCODE_MODEL_WEB` | Web search agent |
+Models are now configured at build time via the `chief.models.*` options, with sensible defaults that can be overridden. This eliminates the need for runtime environment variables.
+
+### Default Models (from `models.nix`)
+
+| Option | Default | Used For |
+|--------|---------|----------|
+| `chief.models.big` | `amazon-bedrock/global.anthropic.claude-opus-4-6-v1` | Primary/architect model for complex reasoning |
+| `chief.models.small` | `github-copilot/claude-sonnet-4.5` | Lightweight tasks |
+| `chief.models.explore` | `github-copilot/claude-sonnet-4.5` | Fast exploration scouts |
+| `chief.models.exploreBig` | `amazon-bedrock/global.anthropic.claude-opus-4-6-v1` | Deep codebase analysis |
+| `chief.models.general` | `amazon-bedrock/global.anthropic.claude-opus-4-6-v1` | General-purpose agent |
+| `chief.models.implementerBig` | `amazon-bedrock/global.anthropic.claude-opus-4-6-v1` | Large implementers (Nix, CUDA, TLA+) |
+| `chief.models.implementerSmall` | `github-copilot/claude-sonnet-4.5` | Fast implementers (Rust, Haskell, Python) |
+| `chief.models.review1/2/3` | `amazon-bedrock/global.anthropic.claude-opus-4-6-v1` | Three parallel code reviewers |
+| `chief.models.web` | `amazon-bedrock/global.anthropic.claude-opus-4-6-v1` | Web search agent |
+
+### Override at Build Time
+
+Override any model by adding a module with your custom configuration:
+
+```nix
+# Override specific models
+pkgs.lib.opencode.wrapOpenCode {
+  name = "my-opencode";
+  opencode = opencode.packages.x86_64-linux.default;
+  modules = [
+    ocnix.nixosModules.example-chief-coding-assistant
+    {
+      # Override specific models, others use defaults
+      chief.models = {
+        big = "openai/gpt-4";
+        small = "openai/gpt-3.5-turbo";
+        review1 = "anthropic/claude-opus-4";
+        # All other models keep their defaults from models.nix
+      };
+    }
+  ];
+}
+```
+
+See `flake.nix` packages section for a complete example (`my-opencode-custom`).
 
 ## Tilth MCP Installation
 
@@ -115,6 +145,7 @@ pkgs.lib.opencode.mkOpenCodeConfig [
 ```
 chief-coding-assistant/
 ├── default.nix         — top-level settings (model, share, plugins, lsp, compaction)
+├── models.nix          — model configuration options with defaults (overridable at build time)
 ├── providers.nix       — Modal AI, Ollama, Amazon Bedrock
 ├── mcp.nix             — Tilth code navigation MCP server
 ├── permissions.nix     — deny-by-default permission policy

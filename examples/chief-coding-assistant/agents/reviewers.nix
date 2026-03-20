@@ -1,5 +1,5 @@
 # Code reviewer subagents: three parallel review instances
-_:
+{ config, ... }:
 
 let
   reviewerDescription = "Expert code review specialist. Proactively reviews code for quality, security, and maintainability";
@@ -15,7 +15,7 @@ in
     code-reviewer = {
       description = reviewerDescription;
       mode = "subagent";
-      model = "{env:OPENCODE_MODEL_REVIEW1}";
+      model = config.chief.models.review1;
       prompt = reviewerPrompt;
       permission = reviewerPermission;
     };
@@ -23,7 +23,7 @@ in
     code-reviewer-alonzo = {
       description = reviewerDescription;
       mode = "subagent";
-      model = "{env:OPENCODE_MODEL_REVIEW2}";
+      model = config.chief.models.review2;
       prompt = reviewerPrompt;
       permission = reviewerPermission;
     };
@@ -31,7 +31,7 @@ in
     code-reviewer-ada = {
       description = reviewerDescription;
       mode = "subagent";
-      model = "{env:OPENCODE_MODEL_REVIEW3}";
+      model = config.chief.models.review3;
       prompt = reviewerPrompt;
       permission = reviewerPermission;
     };
