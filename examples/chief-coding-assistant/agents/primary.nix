@@ -1,5 +1,5 @@
 # Primary agents: chief, bird, plan, explore, general, data-processor
-_:
+{ config, ... }:
 
 {
   opencode.agent = {
@@ -44,12 +44,12 @@ _:
 
     # explore — codebase exploration
     explore = {
-      model = "{env:OPENCODE_MODEL_EXPLORE}";
+      model = config.chief.models.explore;
     };
 
     # general — general purpose
     general = {
-      model = "{env:OPENCODE_MODEL_GENERAL}";
+      model = config.chief.models.general;
     };
 
     # data-processor — specialized data processing agent (uses vision model)

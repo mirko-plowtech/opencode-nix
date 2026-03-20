@@ -168,6 +168,7 @@
           my-opencode = pkgs.lib.opencode.wrapOpenCode {
             name = "my-opencode";
             opencode = opencode.packages.x86_64-linux.default;
+            # Uses default models from chief-coding-assistant/models.nix
             modules = [
               (import ./examples/chief-coding-assistant)
             ];

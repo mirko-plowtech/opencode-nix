@@ -1,20 +1,13 @@
 # Chief Coding Assistant — root module
 # Imports all sub-modules and declares top-level options.
 #
-# Required env vars:
-#   OPENCODE_MODEL_BIG           — primary/architect model
-#   OPENCODE_MODEL_SMALL         — lightweight task model
-#   OPENCODE_MODEL_EXPLORE       — exploration/scout model
-#   OPENCODE_MODEL_EXPLORE_BIG   — deep analysis model
-#   OPENCODE_MODEL_GENERAL       — general-purpose model
-#   OPENCODE_MODEL_IMPLEMENTER_BIG   — large implementer model
-#   OPENCODE_MODEL_IMPLEMENTER_SMALL — fast implementer model
-#   OPENCODE_MODEL_REVIEW1/2/3   — code reviewer models
-#   OPENCODE_MODEL_WEB           — web search model
-{ ... }:
+# Model configuration is now handled via the chief.models.* options
+# which can be overridden at build time instead of using env vars.
+{ config, ... }:
 
 {
   imports = [
+    ./models.nix
     ./providers.nix
     ./mcp.nix
     ./permissions.nix
@@ -26,8 +19,8 @@
 
   opencode = {
     snapshot = false;
-    model = "{env:OPENCODE_MODEL_BIG}";
-    small_model = "{env:OPENCODE_MODEL_SMALL}";
+    model = config.chief.models.big;
+    small_model = config.chief.models.small;
     share = "disabled";
     plugin = [ "@tarquinen/opencode-dcp@v2.0.2" ];
     lsp = false;
