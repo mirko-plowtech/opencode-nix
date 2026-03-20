@@ -157,6 +157,23 @@
         treefmtEval.${system}.config.build.wrapper
       );
 
+      packages.x86_64-linux =
+        let
+          pkgs = nixpkgs.legacyPackages.x86_64-linux.extend self.overlays.default;
+        in
+        {
+          # To build the package: nix build .#my-opencode
+          # To run the package: nix run .#my-opencode 
+          # To have it available in your path: nix profile install .#my-opencode
+          my-opencode = pkgs.lib.opencode.wrapOpenCode {
+            name = "my-opencode";
+            opencode = opencode.packages.x86_64-linux.default;
+            modules = [
+              (import ./examples/chief-coding-assistant)
+            ];
+          };
+        };
+
       apps.x86_64-linux.run-nixos-tests =
         let
           pkgs = nixpkgs.legacyPackages.x86_64-linux;
