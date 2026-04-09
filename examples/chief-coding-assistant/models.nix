@@ -33,7 +33,7 @@ in
 
     general = mkOption {
       type = types.str;
-      default = "amazon-bedrock/global.anthropic.claude-opus-4-6-v1";
+      default = "github-copilot/claude-sonnet-4.5";
       description = "General-purpose agent model";
     };
 
@@ -51,7 +51,7 @@ in
 
     review1 = mkOption {
       type = types.str;
-      default = "amazon-bedrock/global.anthropic.claude-opus-4-6-v1";
+      default = "github-copilot/claude-sonnet-4.5";
       description = "First code reviewer model";
     };
 

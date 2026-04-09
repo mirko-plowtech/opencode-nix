@@ -24,10 +24,11 @@ Models are now configured at build time via the `chief.models.*` options, with s
 | `chief.models.small` | `github-copilot/claude-sonnet-4.5` | Lightweight tasks |
 | `chief.models.explore` | `github-copilot/claude-sonnet-4.5` | Fast exploration scouts |
 | `chief.models.exploreBig` | `amazon-bedrock/global.anthropic.claude-opus-4-6-v1` | Deep codebase analysis |
-| `chief.models.general` | `amazon-bedrock/global.anthropic.claude-opus-4-6-v1` | General-purpose agent |
+| `chief.models.general` | `github-copilot/claude-sonnet-4.5` | General-purpose agent |
 | `chief.models.implementerBig` | `amazon-bedrock/global.anthropic.claude-opus-4-6-v1` | Large implementers (Nix, CUDA, TLA+) |
 | `chief.models.implementerSmall` | `github-copilot/claude-sonnet-4.5` | Fast implementers (Rust, Haskell, Python) |
-| `chief.models.review1/2/3` | `amazon-bedrock/global.anthropic.claude-opus-4-6-v1` | Three parallel code reviewers |
+| `chief.models.review1` | `github-copilot/claude-sonnet-4.5` | simple code reviewer |
+| `chief.models.review2/3` | `amazon-bedrock/global.anthropic.claude-opus-4-6-v1` | 2 parallel code reviewers |
 | `chief.models.web` | `amazon-bedrock/global.anthropic.claude-opus-4-6-v1` | Web search agent |
 
 ### Override at Build Time
