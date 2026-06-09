@@ -22,7 +22,7 @@
     model = config.chief.models.big;
     small_model = config.chief.models.small;
     share = "disabled";
-    plugin = [ "@tarquinen/opencode-dcp@v2.0.2" ];
+    plugin = [ "@tarquinen/opencode-dcp@v3.1.12" ];
     lsp = false;
     compaction = {
       auto = true;
