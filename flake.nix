@@ -3,7 +3,8 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-    opencode.url = "github:anomalyco/opencode";
+    # Pin to v1.15.12 that works with available Bun version
+    opencode.url = "github:anomalyco/opencode/58a27b95c155d3f7d9b9f25b30eb1233bfb0eae5";
     opencode.inputs.nixpkgs.follows = "nixpkgs";
     tilth.url = "github:jahala/tilth";
     tilth.inputs.nixpkgs.follows = "nixpkgs";
